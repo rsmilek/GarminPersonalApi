@@ -59,7 +59,7 @@ Run with the `http` profile (listens on `http://localhost:5013`, Development env
 dotnet run --launch-profile http
 ```
 
-In Development, the OpenAPI document is served at `/openapi/v1.json` and the Scalar API reference at `/scalar/v1`.
+In Development, the OpenAPI document is served at `/openapi/v1.json` and the [Scalar API reference](http://localhost:5013/scalar/v1) is available at http://localhost:5013/scalar/v1.
 
 Example request, also available in [GarminPersonalApi.http](GarminPersonalApi.http):
 
