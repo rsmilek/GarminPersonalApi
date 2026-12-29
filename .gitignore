@@ -1,0 +1,7 @@
+bin/
+obj/
+.vs/
+*.user
+
+# Local secrets: Garmin:ApiKey
+appsettings.Local.json

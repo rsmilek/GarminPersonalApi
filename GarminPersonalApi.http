@@ -1,0 +1,16 @@
+@GarminPersonalApi_HostAddress = http://localhost:5013
+
+GET {{GarminPersonalApi_HostAddress}}/api/steps/daily?startDate=2026-12-01&endDate=2026-12-07
+Accept: application/json
+
+###
+
+GET {{GarminPersonalApi_HostAddress}}/api/activity/types
+Accept: application/json
+
+###
+
+GET {{GarminPersonalApi_HostAddress}}/api/activities?activityType=walking&startDate=2026-12-01&endDate=2026-12-28
+Accept: application/json
+
+###
