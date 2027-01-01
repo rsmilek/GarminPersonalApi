@@ -12,6 +12,28 @@ ASP.NET Core Web API (.NET 10) that proxies selected data from the Garmin Person
 
 Garmin errors are mapped to problem responses: timeout returns 504, rate limit returns 429, and other upstream failures or authentication problems return 502.
 
+## MCP server
+
+An MCP server (Streamable HTTP, stateless, no authentication, intended for localhost only) is exposed at `/mcp`.
+
+| Tool | Arguments | Result |
+|------|-----------|--------|
+| `get_steps_summary` | `startDate`, `endDate` (`yyyy-MM-dd`) | Total steps, average per day, distance in km |
+| `get_distance_summary` | `activityTypes` (Garmin keys, e.g. `running`, `walking`, `lap_swimming`, `cycling`), `startDate`, `endDate` | Total km, activity count, duration in hours |
+| `list_activity_types` | none | Valid Garmin activity type keys |
+
+Ranges are limited to about 5 years. Long ranges are split into 28-day windows (steps) and pages of 100 activities (distance); requests run sequentially to limit rate limiting.
+
+VS Code `mcp.json`:
+
+```json
+{
+  "servers": {
+    "garmin": { "type": "http", "url": "http://localhost:5013/mcp" }
+  }
+}
+```
+
 ## Prerequisites
 
 - .NET 10 SDK
@@ -25,7 +47,7 @@ Settings are in the `Garmin` section of [appsettings.json](appsettings.json):
 |-----|-------------|
 | `Garmin:BaseUrl` | Garmin Personal API base URL (`https://personal.connectapi.garmin.com`) |
 | `Garmin:ApiKey` | Your Garmin Personal API key. Required. |
-| `Garmin:TimeoutSeconds` | Upstream request timeout, 1 to 300 seconds (default 30) |
+| `Garmin:TimeoutSeconds` | Upstream request timeout, 1 to 600 seconds (default 30) |
 
 The placeholder `ApiKey` value must be replaced. Do not commit real keys.
 
@@ -72,6 +94,8 @@ Accept: application/json
 
 - `Controllers/GarminController.cs`: HTTP endpoints and error mapping.
 - `Garmin/GarminApiService.cs`: builds Garmin requests and deserializes responses (`IGarminClient`).
+- `Garmin/ActivityStatsService.cs`: aggregates steps and distance over long periods.
+- `Mcp/GarminMcpTools.cs`: MCP tools.
 - `Garmin/GarminClient.cs`: HTTP transport and status-code handling.
 - `Garmin/GarminTokenProvider.cs`: caches the Garmin access token and requests a new one when needed.
 - `Garmin/GarminAuthHandler.cs`: `DelegatingHandler` that adds the Bearer token and retries once on 401/403.

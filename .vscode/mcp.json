@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "Garmin": {
+      "type": "http",
+      "url": "http://localhost:5013/mcp"
+    }
+  }
+}

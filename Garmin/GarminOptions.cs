@@ -14,6 +14,6 @@ public sealed class GarminOptions
     [MinLength(1)]
     public string ApiKey { get; set; } = string.Empty;
 
-    [Range(1, 300)]
+    [Range(1, 600)]
     public int TimeoutSeconds { get; set; } = 30;
 }

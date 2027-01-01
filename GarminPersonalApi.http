@@ -14,3 +14,11 @@ GET {{GarminPersonalApi_HostAddress}}/api/activities?activityType=walking&startD
 Accept: application/json
 
 ###
+
+POST {{GarminPersonalApi_HostAddress}}/mcp
+Content-Type: application/json
+Accept: application/json, text/event-stream
+
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_steps_summary","arguments":{"startDate":"2026-01-01","endDate":"2026-12-31"}}}
+
+###

@@ -14,6 +14,7 @@ public static class GarminServiceCollectionExtensions
         services.AddSingleton<GarminTokenProvider>();
         services.AddTransient<GarminAuthHandler>();
         services.AddScoped<IGarminClient, GarminApiService>();
+        services.AddScoped<ActivityStatsService>();
 
         // The Garmin token client has no auth handler, so requesting a token cannot recurse.
         services.AddHttpClient(GarminTokenProvider.HttpClientName, ConfigureHttpClient);

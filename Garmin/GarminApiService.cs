@@ -25,7 +25,13 @@ public sealed class GarminApiService(GarminClient garminClient) : IGarminClient
     public Task<IReadOnlyList<Activity>> GetActivityListAsync(string activityType, DateOnly startDate, DateOnly endDate, CancellationToken cancellationToken)
     {
         var url = $"/activitylist-service/activities/search/activities?activityType={Uri.EscapeDataString(activityType)}&startDate={startDate.ToIsoString()}&endDate={endDate.ToIsoString()}";
-        return GetJsonListAsync<Activity>(url, "activities", cancellationToken);
+        return GetJsonListAsync<Activity>(url, "ActivityList", cancellationToken);
+    }
+
+    public Task<IReadOnlyList<Activity>> GetActivityPageAsync(string activityType, DateOnly startDate, DateOnly endDate, int offset, int limit, CancellationToken cancellationToken)
+    {
+        var url = $"/activitylist-service/activities/search/activities?activityType={Uri.EscapeDataString(activityType)}&startDate={startDate.ToIsoString()}&endDate={endDate.ToIsoString()}&start={offset}&limit={limit}";
+        return GetJsonListAsync<Activity>(url, "ActivityPage", cancellationToken);
     }
 
     private async Task<IReadOnlyList<T>> GetJsonListAsync<T>(string url, string operation, CancellationToken cancellationToken)
